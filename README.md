@@ -6,10 +6,12 @@ Each session (strategy, app, site, legal, social, marketing, investors) owns one
 
 It grew out of building [RunSite](https://runsite.io), a construction snag-tracking product, with several coordinating Claude sessions. The rules are written in Turkish.
 
-**TR** · Bir projeyi birden çok Claude oturumuyla yürütmek için bir skill. Oturumlar birbirine kutularla yazar, zille haber verir, açık işleri tek çizelgede tutar; dışarı giden her iş kör jüriden ve yönetim kurulundan geçer. Proje sahibine yalnız karar gerektiğinde yazılır.
+**TR** · Bir projeyi birden çok Claude oturumuyla yürütmek için bir skill. Oturumlar birbirine kutularla yazar, zille haber verir, açık işleri tek çizelgede tutar; dışarı giden her iş kör jüriden ve yönetim kurulundan geçer. Proje sahibine yalnız karar gerektiğinde yazılır. Yeni Projects için bir deneme kipi de var; sahada henüz denenmedi.
 
 ## What's inside · İçinde ne var
 - `SKILL.md`: boxes, bells, timeline, board and jury gates, design and code rules, keeping work safe across context compaction, a catalogue of the skills it relies on, new-project setup, versioning.
+- `references/klasik.md`: boxes, bells and the timeline, the way Director runs today.
+- `references/yeni.md`: an experimental mode for the newer Claude Projects, where a coordinator runs each task in its own thread. Not yet tried in the field.
 - `references/kurul.md`: board roles added on top of the `founder` board (CMO, CSO, CFO, COO, CLO, market research, buyer, serial founder, customer's eye, investor, PR).
 - `references/yontem.md`: short summaries of the strategy and marketing methods the board cites (David, Kotler & Armstrong, B2B buying) and a step-by-step roadmap for a new project.
 
@@ -36,7 +38,7 @@ It copies Director and the skills below into `~/.claude/skills`, each pinned to 
 
 This repository contains none of their code; the installer fetches it from each project. ponytail and founder are also available as Claude Code plugins with extra features; see their READMEs.
 
-The skill assumes Claude Projects (box documents) and scheduled tasks (`send_later`, `update_trigger`).
+The skill assumes Claude Projects (box documents) and scheduled tasks (`send_later`, `update_trigger`). The experimental mode assumes Projects with a coordinator, threads and shared project files instead.
 
 ## License
 MIT
