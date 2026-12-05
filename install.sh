@@ -1,14 +1,23 @@
 #!/usr/bin/env bash
-# Director installer: copies Director and the skills it relies on into Claude Code's
+# Director installer: copies one Director skill and the skills it relies on into Claude Code's
 # skills folder, each pinned to a known commit. Existing skill folders are left alone
 # unless you pass --force. Needs git; SkillSpector also needs Python 3.12+ and pip.
 #
 #   curl -fsSL https://raw.githubusercontent.com/necatifurkankocak/director/main/install.sh | bash
-#   (or: bash install.sh --force   to overwrite skills you already have)
+#   ... | bash -s -- projects     director-projects (experimental) instead of director
+#   bash install.sh [classic|projects] [--force]   (--force overwrites skills you already have)
 set -euo pipefail
 
 DEST="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
-FORCE=0; [ "${1:-}" = "--force" ] && FORCE=1
+FORCE=0; SKILL=director
+for a in "$@"; do
+  case "$a" in
+    --force) FORCE=1 ;;
+    classic) SKILL=director ;;
+    projects) SKILL=director-projects ;;
+    *) echo "usage: install.sh [classic|projects] [--force]"; exit 1 ;;
+  esac
+done
 command -v git >/dev/null || { echo "git is required"; exit 1; }
 mkdir -p "$DEST"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
@@ -31,7 +40,7 @@ copy() { # source folder, skill name
 echo "Installing into $DEST"
 
 d=$(fetch necatifurkankocak/director main)
-rm -rf "$d/.git"; copy "$d" director
+copy "$d/skills/$SKILL" "$SKILL"
 
 d=$(fetch juliobsz/skills 65131d38dc5206b7cac77464fe98b40137d1a5fc)
 copy "$d/awwwards" awwwards; copy "$d/jury" jury
@@ -57,11 +66,14 @@ if ! command -v skillspector >/dev/null; then
   if command -v pip3 >/dev/null; then
     pip3 install -q --user "git+https://github.com/NVIDIA/skillspector.git@$SS" \
       || echo "  ! SkillSpector could not be installed; scan the skills yourself before use"
+    PATH="$(python3 -m site --user-base 2>/dev/null)/bin:$PATH" || true # pip --user puts the command here, often not on PATH
   else
     echo "  ! pip3 not found; install SkillSpector (Python 3.12+) and scan the skills before use"
   fi
 fi
-if command -v skillspector >/dev/null && [ "${#INSTALLED[@]}" -gt 0 ]; then
+if ! command -v skillspector >/dev/null; then
+  echo "  ! skillspector command not found: no scan ran; scan the skills yourself before use"
+elif [ "${#INSTALLED[@]}" -gt 0 ]; then
   REPORTS="$DEST/.director-scans"; mkdir -p "$REPORTS"
   echo "Scanning with SkillSpector (static, no model calls); reports in $REPORTS"
   for s in "${INSTALLED[@]}"; do

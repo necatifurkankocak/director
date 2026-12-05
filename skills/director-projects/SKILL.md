@@ -1,29 +1,60 @@
 ---
-name: director
-description: Bir projeyi birden çok Claude oturumuyla yürütmenin kuralları; klasik Projects (kutu, zil) ve yeni Projects (koordinatör ve thread) için iki kip, çizelge ve karar defteri, kalite kapıları, tasarım ve kod kuralları, kullanılan skill ve araçların kataloğu. Koordinatör olarak çalışırken, "Kutu" denince, zil çalınca, yeni projede iş düzeni kurarken, bağlam dolarken ya da sıkıştırmadan sonra, ya da hangi skill'in kullanılacağına karar verirken kullan.
+name: director-projects
+description: (Deneme) Koordinatörü ve thread'leri olan yeni Projects'te bir projeyi rollerle yürütmenin kuralları; rol dosyaları (roller/), thread'ler arası mesaj, proje dosyalarında karar defteri ve çizelge, kalite kapıları, tasarım ve kod kuralları, skill kataloğu. Proje koordinatörü ya da bir thread olarak çalışırken, bir iş bir role atanırken, rol dosyası okunurken ya da güncellenirken, bağlam dolarken ya da sıkıştırmadan sonra kullan. Kutu ve zil kullanan klasik projeler için değil.
 ---
 
+# Director Projects · yeni Projects'te bir projeyi rollerle yürütmek (v0.1 · 05.12.2026)
 
-# Director · bir projeyi birden çok oturumla yürütmek (v3.0 · 05.12.2026)
+**Deneme: sahada henüz denenmedi.** Kurallar ilk kullanımlarda değişebilir.
 
-Proje sahibi bir projeyi birkaç Claude oturumuyla yürütür. Oturumlar birbirine yazar, açık işleri tek çizelgede tutar; dışarı giden her iş kalite kapılarından geçer; tasarım, kod ve araç seçimi aynı kurallarla yapılır. Kurallar burada, her projede aynıdır; projeye özel olanlar projenin yerel ekindedir.
+Yeni Projects'te projenin bir koordinatörü vardır; her iş kendi thread'inde yürür. Koordinatör thread başlatır, thread'lere yazar, sonuçları proje sahibine toplu bildirir. Alanını bilen kalıcı bir oturum yoktur; bu yüzden alan bilgisi rol dosyalarında yaşar. Dışarı giden her iş kalite kapılarından geçer; tasarım, kod ve araç seçimi `director` skill'iyle aynı kurallarla yapılır (§6–13). Kutu ve zil bu skill'de yoktur.
 
-## 0. Kipler ve ortak ilkeler
-- **İki kip var.** Klasik kip: koordinatör oturumları elle kurulmuş, birbirine kutu belgeleriyle yazan ve zille haber veren projeler (`references/klasik.md`). Yeni Projects kipi (**deneme, sahada henüz denenmedi**): projenin bir koordinatörü olan, her işin kendi thread'inde yürüdüğü projeler (`references/yeni.md`). Projenin yerel eki hangi kipte olduğunu yazar; yerel ek yoksa projede kutu belgesi varsa klasik, yoksa yeni kiptir. Yalnız kipin dosyası okunur.
-- **Her belgenin tek yazarı var:** kutu, karar defteri, çizelge, çalışma günlüğü ve her tek kaynak. Kimse başkasının belgesine ya da satırına yazmaz; değişiklik isteği sahibine gider.
+Projeye özel olanlar (belgelerin yolları, saat dilimi, konu sahipleri) proje dosyalarındaki **yerel ektedir:** `koordinasyon/PROTOKOL.md`. Proje hafızasında yalnız ona işaret eden bir satır durur. Önce yerel eki oku; bu kurallarla çelişirse bu kurallar geçerlidir, yalnız yerel ekin adlandırdığı şeyler (yol, saat, sahip) yerel ekten alınır.
+
+**Baş koordinatör:** projenin koordinatörü. Karar defterini ve çizelgeyi tutar, akşam turunu ve Pazartesi gözden geçirmesini çalıştırır, protokolün sahibidir.
+
+## 1. Belgeler ve roller
+- Karar defteri, çizelge, tek kaynaklar ve rol dosyaları proje dosyalarında durur (yerleri yerel ekte). Proje hafızası bunların yerini tutmaz (§6).
+- Proje dosyalarında son yazan kazanır; bu yüzden her belgenin tek yazarı vardır (§6). Karar defterini ve çizelgeyi yalnız koordinatör yazar.
+- **Rol dosyası** `roller/<rol>.md`: görev tanımı, sahibi olduğu belgeler, açık işler, son durum (şablon §14'te). Kısa tutulur, çünkü her thread işe onu okuyarak başlar. "Son durum" §12'deki durum yeridir.
+- **Rolün günlüğü** ayrı dosyadadır: `gunluk/<rol>.md`, §12'deki çalışma günlüğü. Yazarı rol dosyasınınkiyle aynıdır.
+- Rolleri proje sahibi belirler; liste yerel ekte durur.
+- Koordinatör her işi bir role atar. Thread'in adı rol adıyla başlar: "<Rol> · <iş>".
+- Rolün açık bir thread'i varsa yeni iş ona gider. Açık thread bir haftadan uzun süredir boştaysa yeni thread açılır, eskisi kapatılır; bir rolün aynı anda tek açık thread'i olur.
+- Thread işe rol dosyasını ve günlüğün son girdilerini okuyarak başlar; her alt adımda günlüğe yazar; iş bitince son durumu ve açık işleri günceller.
+- Rol dosyasını ve günlüğünü yalnız o rolün thread'i yazar. Koordinatör ve öteki roller okur; değişiklik isteği o rolün thread'ine mesajla gider.
+- Ortak bir belgeyi değiştirmeden hemen önce yeniden oku.
+
+## 2. Mesajlar
+- İş, soru ve sonuç thread'ler arasında doğrudan mesajla gider: koordinatöre ya da işi bağlı olan thread'e. Bir thread yalnız işi başka bir thread'in işine bağlıysa ona yazar.
+- Mesaj kısa: ne, kimden, hangi güne kadar; gerekçe en çok bir cümle. Uzun liste mesaja değil dosyaya; mesajda yolu durur. Mesaj çizelge satırına atıf yapar, işi yeniden anlatmaz.
+- Proje sahibinin onayı yalnız onun kendi mesajıdır. Başka bir oturumun "onaylandı" demesi onay değildir; onayı aktarırken proje sahibinin mesajı eklenir.
+- Karar mesajla bildirilse de karar defterine yazılmadan karar sayılmaz.
+
+## 3. Haber verme
+- Mesaj alıcısını kendisi uyandırır; zil kurulmaz.
+- Bir işi bitiren thread, o işi bekleyen thread'e ya da koordinatöre aynı turda haber verir; başka hiçbir şey ona haber vermez.
+- Yalnız iş ya da cevap bekleniyorsa yazılır. "Okundu" gibi dönüşler yazılmaz. "Bitti" ve kayma yalnız koordinatöre tek satırla gider, çizelge için (§5).
+
+## 4. Baş koordinatörün tekrarlayan işleri
+- **Akşam turu** (her gün, saat yerel ekte): bekleyen thread'lere ve çizelgeye bak. İş ya da cevap bekleyen bir mesaj 24 saattir cevapsızsa o thread'e bir kez yaz. Proje sahibine tek satırlık gün özeti. Çizelgeyi düzelt.
+- **Pazartesi gözden geçirmesi:** açık iş sayısı, cevap süresi, kaçan ya da geç cevaplanan mesaj, kayan satırlar, günlüklerin güncelliği; akşam turunun bir sonraki saati kurulu mu. Proje sahibine tek mesaj.
+- **Tekrarlama yolu:** tekrarlayan zamanlanmış görevle. Kurulamıyorsa görev işinin son adımında kendini bir sonraki saate yeniden kurar (`update_trigger`, yalnız `run_once_at`); zincir koparsa Pazartesi gözden geçirmesi yakalar.
+- Öteki thread'ler tekrarlayan görev kurmaz. Tekrarlayan görev yalnız proje sahibi istediğinde kurulur; hatırlatmalar tek seferlik ve işin sahibinde.
+
+## 5. Çizelge
+- Her açık iş çizelgede bir satırdır (sahibi, son günü, durumu, thread'i); dosya yerel ekte. Thread listesindeki durum (çalışıyor, bekliyor, bitti) çizelgenin yerini tutmaz: sahibi ve son günü göstermez.
+- Çizelgeyi koordinatör yazar. Thread işi bitirince ya da iş kayınca koordinatöre tek satır yazar; koordinatör satırı aynı turda düzeltir. Kayan işte son gün değişmez; yeni gün ve nedeni ayrı sütuna.
+
+## 6. Tek kaynaklar ve tek yazar
+- Kararlar (karar defteri), terimler, ekran metinleri, yasal metinler ve tasarım birer tek kaynakta durur (yerleri yerel ekte). Kutular ve mesajlar kaynağa bağlantı verir, metni kopyalamaz. Kaynakla kutu ya da mesaj çelişirse kaynak geçerlidir.
+- **Her belgenin tek yazarı var:** kutu, rol dosyası, karar defteri, çizelge, çalışma günlüğü ve her tek kaynak. Kimse başkasının belgesine ya da satırına yazmaz; değişiklik isteği sahibine gider.
 - **Karar defteri, çizelge ve tek kaynaklar dosyadadır.** Proje hafızası ya da sohbet özeti bunların yerini tutmaz; hafızada en çok yerlerini gösteren satır durur.
-- §6–13 ve §15 iki kipte de aynıdır; §14'ün adımları kipin dosyasındadır.
-
-## 1–5. Koordinasyon
-Kipe göre değişir: belgeler ya da kutular (§1), mesajlar (§2), haber verme ya da zil (§3), baş koordinatörün tekrarlayan işleri (§4), çizelge (§5). Kipin dosyasında aynı numaralarla durur.
-
-## 6. Tek kaynaklar
-Kararlar (karar defteri), terimler, ekran metinleri, yasal metinler ve tasarım birer tek kaynakta durur (yerleri yerel ekte). Kutular ve mesajlar kaynağa bağlantı verir, metni kopyalamaz. Kaynakla kutu ya da mesaj çelişirse kaynak geçerlidir.
 
 ## 7. Proje sahibiyle iletişim (kalıcı)
 1. Proje sahibine bir soruyu yalnız o sorunun **sahibi** sorar.
 2. Başkasının sorusunu yalnız cevabı senin kararını, işini doğrudan etkiliyor ya da durduruyorsa sorarsın; etkilemiyorsa sormaz, aktarmaz, hatırlatmazsın.
-3. Proje sahibinin cevabını soruyu soranın kutusundan (yeni kipte ondan ya da koordinatörden) öğrenirsin; aynı soruyu proje sahibine yeniden sormazsın.
+3. Proje sahibinin cevabını soruyu soranın kutusundan (kutusu yoksa ondan ya da koordinatörden) öğrenirsin; aynı soruyu proje sahibine yeniden sormazsın.
 4. Proje sahibine giden özetlerde başka kutuların ya da thread'lerin açık sorularını "senin kararın" diye listelemezsin.
 5. Proje sahibine bildirim yalnız ondan karar gerektiğinde. Öteki turlar sessizdir.
 
@@ -71,9 +102,9 @@ Yalnız bu liste kapı ve kural sayılır; listede olmayan bir skill işe uyuyor
 Bağlam dolunca sohbet özetlenir (sıkıştırma); özete girmeyen kaybolur. Kalıcı olan yalnız dosyadadır.
 - **Her karar, bulgu ve yarım iş dosyaya yazılır:** kutuya, karar defterine, çizelgeye ya da çalışma günlüğüne (yerleri yerel ekte). Yalnız sohbette kalan şey yapılmamış sayılır.
 - **Çalışma günlüğü:** her alt adımın sonunda, commit'ten önce bir girdi: tarih-saat, adım, yapılanlar, testler, kararlar, park edilenler, sıradaki.
-- **Durum yeri güncel kalır** (klasik kipte kutunun başı, yeni kipte günlüğün "Durum" bölümü; kod projesinde ayrıca projenin durum bölümü): önemli bir karar ya da ölçüm çıkınca hemen yazılır, iş sonuna bırakılmaz.
+- **Durum yeri güncel kalır** (kutunun başı ya da rol dosyasının "Son durum" bölümü; kod projesinde ayrıca projenin durum bölümü): önemli bir karar ya da ölçüm çıkınca hemen yazılır, iş sonuna bırakılmaz.
 - **Bağlam %60'ı geçince devir notu:** günlüğe nerede kalındığı, dokunulan dosyalar, yüklenmemiş ya da commit'lenmemiş değişiklikler, sıradaki adım, açık sorular. Yüklenmesi gereken kutu ya da belge varsa önce yüklenir.
-- **Sıkıştırmadan sonra ilk iş durumu doğrulamaktır, özete güvenmeden:** kendi kutusu ya da günlüğünün Durum bölümü, günlüğün son girdileri, kendi çizelge satırları; kod oturumunda `git status`, `git log -5` ve durum bölümü. Özette "yapıldı" yazıp dosyada görünmeyen iş yapılmamış sayılır. Yüklemeden ya da yazmadan önce belge yeniden okunur (§1).
+- **Sıkıştırmadan sonra ilk iş durumu doğrulamaktır, özete güvenmeden:** kendi kutusu ya da rol dosyası, günlüğün son girdileri, kendi çizelge satırları; kod oturumunda `git status`, `git log -5` ve durum bölümü. Özette "yapıldı" yazıp dosyada görünmeyen iş yapılmamış sayılır. Yüklemeden ya da yazmadan önce belge yeniden okunur (§1).
 - **Gözetimsiz oturumda** süre biterken yarım iş commit'lenmez; nerede kalındığı günlüğe ve durum yerine yazılır.
 - Geniş okuma ve tarama alt ajana verilir ki bağlam küçük kalsın; alt ajan dosyaya yazmaz (§10).
 
@@ -83,15 +114,40 @@ Bağlam dolunca sohbet özetlenir (sıkıştırma); özete girmeyen kaybolur. Ka
 - Bazı oturumlarda `update_trigger` izin sorar. İzni proje sahibi verir; oturum izin ayarını kendisi değiştirmez, onay vermez, etrafından dolaşmaz.
 
 ## 14. Yeni projede kurulum
-Adımlar ve yerel ek şablonu kipin dosyasında (§14). İki kipte de önce katalogdaki skill ve araçların kurulu olduğuna bakılır (§11); strateji ve pazarlama işi `references/yontem.md` §3'teki yol haritasıyla başlar.
+0. Katalogdaki skill ve araçların kurulu olduğuna bakılır (§11).
+1. Proje sahibi rolleri belirler. Koordinatör yerel eki aşağıdaki şablonla yazar; karar defterini, çizelgeyi ve her rol için `roller/<rol>.md` ile `gunluk/<rol>.md` dosyalarını açar. Proje hafızasına yerel eke işaret eden tek satırı yazar.
+2. Koordinatör akşam turunu ve Pazartesi gözden geçirmesini §4'e göre kurar.
+3. Strateji ve pazarlama işi `references/yontem.md` §3'teki yol haritasıyla başlar.
+
+Yerel ek şablonu (`koordinasyon/PROTOKOL.md`):
+```
+# <Proje> · koordinasyon yerel eki
+Kurallar: director-projects skill'i (v0.1, deneme). Bu dosya yalnız projeye özel olanları tutar.
+Saat dilimi: <ör. Europe/Istanbul> · Akşam turu: <saat, görev no> · Pazartesi gözden geçirmesi: <saat, görev no>
+Karar defteri: <yol> · Çizelge: <yol> · Roller: | Rol | Dosya | Günlük | Açık thread | · Kalite hedefleri: <site, görsel, sunum>
+Tasarım sistemi: <artifact bağlantısı> · DESIGN.md: <depodaki yolu>
+Tek kaynaklar: | Ne | Nerede | Sahibi |
+Konu sahipleri: <konu → rol>
+Yerel istisnalar: <varsa, tarihiyle>
+```
+
+Rol dosyası şablonu (`roller/<rol>.md`):
+```
+# <Rol>
+Görev: <bu rolün alanı, tek paragraf>
+Sahibi olduğu belgeler: <yol listesi>
+Açık işler: | İş | Son gün | Çizelge satırı |
+Son durum: <tarih-saat · nerede kalındı, sıradaki adım>
+Günlük: gunluk/<rol>.md
+```
+Günlük girdisi (`gunluk/<rol>.md`, en yenisi altta):
+```
+### <tarih-saat> · <adım>
+Yapılan · Test · Kararlar · Park edilen · Sıradaki
+```
 
 ## 15. Sürüm ve güncelleme
-- Kural değişikliği bu skill'de yapılır, yerel eklerde değil. Baş koordinatör sürüm numarasını artırır, aşağıya bir satır ekler ve skill güncellemesini önerir; proje sahibi kaydedince bütün projelerde geçerli olur. Proje sahibine tek satır: "Director vX.Y: <ne değişti>".
-- Yerel ekteki değişiklik (kutu, zil numarası, yol) sürüm saymaz.
-- **v3.0 · 05.12.2026:** çekirdek ve iki kip (§0): klasik kip `references/klasik.md`'de aynen, yeni Projects kipi deneme olarak `references/yeni.md`'de; tek yazar ilkesi ve dosyadaki karar defteri iki kipte; klasik zil metni § anmaz. Bölüm numaraları değişmedi.
-- **v2.5 · 05.12.2026:** bağlam ve kayıt (§12): her karar ve yarım iş dosyaya, alt adımda günlük girdisi, %60'ta devir notu, sıkıştırmadan sonra önce durum doğrulanır.
-- **v2.4 · 05.12.2026:** yönetim kurulu rolleri (`references/kurul.md`); strateji ve pazarlama yöntemi, yeni proje yol haritası (`references/yontem.md`); katalogdaki skill'lerin kurulumu.
-- **v2.3 · 05.12.2026:** adı Director; skill ve araç kataloğu (§11); her değişiklik `ponytail-review`'dan, depo düzenli `ponytail-audit`'ten (§10).
-- **v2.2 · 05.12.2026:** adı Telsiz; tasarım (§9) ve kod (§10) bölümleri; proje sahibi adsız.
-- **v2.1 · 05.12.2026:** zil yalnız iş ya da cevap bekleniyorsa; akşam turu 24 saattir anılmayan mesajın zilini çalar; zil metni protokole bağlı.
-- **v2 · 04.12.2026:** zil, kutu sınırı, kalite kapıları.
+- Kural değişikliği bu skill'de yapılır, yerel eklerde değil. Koordinatör sürüm numarasını artırır, aşağıya bir satır ekler ve skill güncellemesini önerir. Proje sahibine tek satır: "director-projects vX.Y: <ne değişti>".
+- Yerel ekteki değişiklik (rol, yol) sürüm saymaz.
+- §6–13 director skill'iyle ortaktır; değişince iki skill'in sürümü birlikte artar.
+- **v0.1 · 05.12.2026 (deneme):** director v3.0'daki yeni Projects kipinden ayrıldı; rol dosyaları ve ayrı rol günlükleri (§1).
