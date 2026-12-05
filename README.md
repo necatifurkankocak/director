@@ -9,7 +9,7 @@ It grew out of building [RunSite](https://runsite.io), a construction snag-track
 **TR** · Bir projeyi birden çok Claude oturumuyla yürütmek için bir skill. Oturumlar birbirine kutularla yazar, zille haber verir, açık işleri tek çizelgede tutar; dışarı giden her iş kör jüriden ve yönetim kurulundan geçer. Proje sahibine yalnız karar gerektiğinde yazılır.
 
 ## What's inside · İçinde ne var
-- `SKILL.md`: boxes, bells, timeline, board and jury gates, design and code rules, a catalogue of the skills it relies on, new-project setup, versioning.
+- `SKILL.md`: boxes, bells, timeline, board and jury gates, design and code rules, keeping work safe across context compaction, a catalogue of the skills it relies on, new-project setup, versioning.
 - `references/kurul.md`: board roles added on top of the `founder` board (CMO, CSO, CFO, COO, CLO, market research, buyer, serial founder, customer's eye, investor, PR).
 - `references/yontem.md`: short summaries of the strategy and marketing methods the board cites (David, Kotler & Armstrong, B2B buying) and a step-by-step roadmap for a new project.
 

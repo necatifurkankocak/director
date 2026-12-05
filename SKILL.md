@@ -1,9 +1,9 @@
 ---
 name: director
-description: Bir projeyi birden çok Claude oturumuyla yürütmenin kuralları; oturumlar arası kutu, zil ve çizelge, kalite kapıları, tasarım ve kod kuralları, kullanılan skill ve araçların kataloğu. Koordinatör olarak çalışırken, "Kutu" denince, zil çalınca, yeni projede iş düzeni kurarken ya da hangi skill'in kullanılacağına karar verirken kullan.
+description: Bir projeyi birden çok Claude oturumuyla yürütmenin kuralları; oturumlar arası kutu, zil ve çizelge, kalite kapıları, tasarım ve kod kuralları, kullanılan skill ve araçların kataloğu. Koordinatör olarak çalışırken, "Kutu" denince, zil çalınca, yeni projede iş düzeni kurarken, bağlam dolarken ya da sıkıştırmadan sonra, ya da hangi skill'in kullanılacağına karar verirken kullan.
 ---
 
-# Director · bir projeyi birden çok oturumla yürütmek (v2.4 · 05.12.2026)
+# Director · bir projeyi birden çok oturumla yürütmek (v2.5 · 05.12.2026)
 
 Proje sahibi bir projeyi birkaç koordinatör oturumuyla yürütür. Oturumlar birbirine kutularla yazar, zille haber verir, açık işleri tek çizelgede tutar; dışarı giden her iş kalite kapılarından geçer; tasarım, kod ve araç seçimi aynı kurallarla yapılır. Kurallar burada, her projede aynıdır. Projeye özel olanlar (kutular, zil numaraları, dosya yolları, konu sahipleri) projenin **yerel ekindedir:** `claude/koordinasyon/PROTOKOL.md`. Önce yerel eki oku; bu kurallarla çelişirse bu kurallar geçerlidir, yalnız yerel ekin adlandırdığı şeyler (yol, numara, sahip) yerel ekten alınır.
 
@@ -100,12 +100,22 @@ Yalnız bu liste kapı ve kural sayılır; listede olmayan bir skill işe uyuyor
 
 **Kurulum.** Director'ı kullanan bu skill ve araçları da kurar: Claude Code'da depodaki `install.sh` tek komutla hepsini sabit sürümleriyle kurar ve SkillSpector'la tarar (README). Kurulmadan önce SkillSpector'dan geçirilir (SkillSpector'ın kendisi hariç). Kurulu olmayanı oturum açılışta proje sahibine tek satırla bildirir.
 
-## 12. Saat ve teknik notlar
+## 12. Bağlam ve kayıt
+Bağlam dolunca sohbet özetlenir (sıkıştırma); özete girmeyen kaybolur. Kalıcı olan yalnız dosyadadır.
+- **Her karar, bulgu ve yarım iş dosyaya yazılır:** kutuya, karar defterine, çizelgeye ya da çalışma günlüğüne (yerleri yerel ekte). Yalnız sohbette kalan şey yapılmamış sayılır.
+- **Çalışma günlüğü:** her alt adımın sonunda, commit'ten önce bir girdi: tarih-saat, adım, yapılanlar, testler, kararlar, park edilenler, sıradaki.
+- **Durum yeri güncel kalır** (kutunun başı ya da projenin durum bölümü): önemli bir karar ya da ölçüm çıkınca hemen yazılır, iş sonuna bırakılmaz.
+- **Bağlam %60'ı geçince devir notu:** günlüğe nerede kalındığı, dokunulan dosyalar, yüklenmemiş ya da commit'lenmemiş değişiklikler, sıradaki adım, açık sorular. Yüklenmesi gereken kutu ya da belge varsa önce yüklenir.
+- **Sıkıştırmadan sonra ilk iş durumu doğrulamaktır, özete güvenmeden:** kendi kutusu, günlüğün son girdileri, kendi çizelge satırları; kod oturumunda `git status`, `git log -5` ve durum bölümü. Özette "yapıldı" yazıp dosyada görünmeyen iş yapılmamış sayılır. Yüklemeden önce belge yeniden okunur (§1).
+- **Gözetimsiz oturumda** süre biterken yarım iş commit'lenmez; nerede kalındığı günlüğe ve durum yerine yazılır.
+- Geniş okuma ve tarama alt ajana verilir ki bağlam küçük kalsın; alt ajan dosyaya yazmaz (§10).
+
+## 13. Saat ve teknik notlar
 - Saat projenin saat dilimindeki gerçek saattir (ör. `TZ=Europe/Istanbul date`; dilim yerel ekte); oturumun kendi saatine güvenme.
 - Proje sahibinin bilgisayarına bağlı bir görevin metni (prompt) ancak o bilgisayara bağlı bir oturumdan değişir; bir görevin metni yalnız bağlı olduğu sohbetten değişir. Saat değiştirmek her yerden olur.
 - Bazı oturumlarda `update_trigger` izin sorar. İzni proje sahibi verir; oturum izin ayarını kendisi değiştirmez, onay vermez, etrafından dolaşmaz.
 
-## 13. Yeni projede kurulum
+## 14. Yeni projede kurulum
 0. Katalogdaki skill ve araçların kurulu olduğuna bakılır (§11).
 1. Proje sahibi hangi kutuların açılacağına karar verir (ölçek her projede onun kararı).
 2. Baş koordinatör yerel eki aşağıdaki şablonla yazar, kutu belgelerini açar.
@@ -116,19 +126,20 @@ Yalnız bu liste kapı ve kural sayılır; listede olmayan bir skill işe uyuyor
 Yerel ek şablonu (`claude/koordinasyon/PROTOKOL.md`):
 ```
 # <Proje> · koordinasyon yerel eki
-Kurallar: director skill'i (v2.4). Bu dosya yalnız projeye özel olanları tutar.
+Kurallar: director skill'i (v2.5). Bu dosya yalnız projeye özel olanları tutar.
 Baş koordinatör: <ad> · Saat dilimi: <ör. Europe/Istanbul> · Akşam turu: <saat, görev no> · Pazartesi gözden geçirmesi: <saat, görev no>
 | Kutu (dosya) | Yazan | Kime yazar | Numara öneki | Zil (görev no) |
-Arşiv: <yer> · Çizelge: <bağlantı> · Kalite hedefleri: <site, görsel, sunum>
+Arşiv: <yer> · Çizelge: <bağlantı> · Çalışma günlükleri: <yer> · Kalite hedefleri: <site, görsel, sunum>
 Tasarım sistemi: <artifact bağlantısı> · DESIGN.md: <depodaki yolu>
 Tek kaynaklar: | Ne | Nerede | Sahibi |
 Konu sahipleri: <konu → kutu>
 Yerel istisnalar: <varsa, tarihiyle>
 ```
 
-## 14. Sürüm ve güncelleme
+## 15. Sürüm ve güncelleme
 - Kural değişikliği bu skill'de yapılır, yerel eklerde değil. Baş koordinatör sürüm numarasını artırır, aşağıya bir satır ekler ve skill güncellemesini önerir; proje sahibi kaydedince bütün projelerde geçerli olur. Proje sahibine tek satır: "Director vX.Y: <ne değişti>".
 - Yerel ekteki değişiklik (kutu, zil numarası, yol) sürüm saymaz.
+- **v2.5 · 05.12.2026:** bağlam ve kayıt (§12): her karar ve yarım iş dosyaya, alt adımda günlük girdisi, %60'ta devir notu, sıkıştırmadan sonra önce durum doğrulanır.
 - **v2.4 · 05.12.2026:** yönetim kurulu rolleri (`references/kurul.md`); strateji ve pazarlama yöntemi, yeni proje yol haritası (`references/yontem.md`); katalogdaki skill'lerin kurulumu.
 - **v2.3 · 05.12.2026:** adı Director; skill ve araç kataloğu (§11); her değişiklik `ponytail-review`'dan, depo düzenli `ponytail-audit`'ten (§10).
 - **v2.2 · 05.12.2026:** adı Telsiz; tasarım (§9) ve kod (§10) bölümleri; proje sahibi adsız.
