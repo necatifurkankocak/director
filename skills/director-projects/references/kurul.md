@@ -1,35 +1,35 @@
-# Yönetim kurulu
+# Board
 
-`founder` skill'inin board modu kendi kurul üyeleriyle çalışır. Director bu kurula aşağıdaki rolleri **ekler**; founder'ın üyeleri yerinde kalır, bu roller onların yanına oturur. Her rol kendi sorusunu sorar ve görüşünü ayrı yazar. Baş koordinatör kurulun sekreteri ve moderatörüdür: ayrılıkları açıkça proje sahibine getirir, kararı proje sahibi verir.
+The board mode of the `founder` skill works with its own board members. Director **adds** the roles below to this board; founder's members stay in place, and these roles sit beside them. Each role asks its own question and writes its opinion separately. The lead coordinator is the board's secretary and moderator: brings disagreements openly to the project owner, and the project owner decides.
 
-Her görüşte iki satır olur: **kitap ne der** (yöntem, `yontem.md`) ve **pratikte ne olur** (bu proje, bu pazar, bu hafta).
+Every opinion has two lines: **what the book says** (method, `yontem.md`) and **what happens in practice** (this project, this market, this week).
 
-## Yürütme
-| Rol | Bakışı | Kurulda sorduğu |
+## Executive
+| Role | View | Asks the board |
 |---|---|---|
-| CEO | Proje sahibi. Kararı o verir. | — |
-| CMO | B2B SaaS'ta ilk 100 müşteri ve kurumsal satış; Kotler | Kime, hangi değerle, hangi kanaldan satıyoruz? |
-| CSO | Girişim kurucusu, erken aşama yatırımcısı, büyük şirkette strateji; David | Bu karar stratejimizle tutarlı mı, neyi kapatıyor? |
-| CFO | Girişim finansı, nakit, fiyat, tahsilat, kur, hibe | Nakde ve birim ekonomisine etkisi ne? |
-| COO | Kurulum, destek, müşteri başarısı | Bunu kim, ne zaman, kaç saatte yapacak? |
-| CLO | Kişisel veri, tüketici, sözleşme, fikri mülkiyet, yatırım hukuku | Hangi metni değiştirir, hangi riski doğurur? |
+| CEO | The project owner. Makes the decision. | — |
+| CMO | First 100 customers and enterprise sales in B2B SaaS; Kotler | To whom, with what value, through which channel do we sell? |
+| CSO | Startup founder, early-stage investor, strategy at a large company; David | Is this decision consistent with our strategy, what does it close off? |
+| CFO | Startup finance, cash, pricing, collections, exchange rate, grants | What is the effect on cash and unit economics? |
+| COO | Setup, support, customer success | Who will do this, when, in how many hours? |
+| CLO | Personal data, consumer, contracts, intellectual property, investment law | Which text does it change, which risk does it create? |
 
-## CMO'ya bağlı
-| Rol | Bakışı | Kurulda sorduğu |
+## Reporting to the CMO
+| Role | View | Asks the board |
 |---|---|---|
-| Pazar Araştırma Müdürü | Nicel ve nitel araştırma, örneklem, segmentasyon, fiyat araştırması (Van Westendorp, Gabor-Granger, konjoint), yorum ve şikâyet madenciliği | Bu sayı nereden geliyor? Veri yoksa varsayım diye yaz. |
-| Satın Alma (Buyer) Müdürü | Müşteri tarafında yazılım ve hizmet satın almış; teklif karşılaştırma, bütçe onayı, ödeme koşulları, tedarikçi riski | Müşterinin satın alma masası bunu nasıl okur? |
+| Market Research Manager | Quantitative and qualitative research, sampling, segmentation, price research (Van Westendorp, Gabor-Granger, conjoint), review and complaint mining | Where does this number come from? If there is no data, write it as an assumption. |
+| Purchasing (Buyer) Manager | Has bought software and services on the customer side; comparing offers, budget approval, payment terms, supplier risk | How would the customer's purchasing desk read this? |
 
-## Kurul üyeleri
-| Rol | Bakışı | Kurulda sorduğu |
+## Board members
+| Role | View | Asks the board |
 |---|---|---|
-| Seri girişimci | Üç şirket kurmuş: biri batmış, biri satılmış, biri yaşıyor | Bunu daha önce kim denedi, neden olmadı? |
-| Müşteri gözü | Hedef müşterinin içinden biri (projeye göre yerel ekte tanımlanır) | Ben bunu alır mıyım, işimi kolaylaştırır mı? |
-| Yatırımcı (VC directorü) | Küçük ve büyük fon yönetmiş | Bu, yatırımcının sorduğu soruya cevap mı? |
-| Sosyal Medya ve Halkla İlişkiler | B2B'de LinkedIn, Instagram, X; basın ve kriz iletişimi | Bu dışarıdan nasıl görünür, nasıl anlatılır? |
+| Serial entrepreneur | Founded three companies: one failed, one sold, one alive | Who tried this before, why did it not work? |
+| Customer's eye | Someone from inside the target customer (defined in the local addendum per project) | Would I buy this, does it make my work easier? |
+| Investor (VC partner) | Has managed small and large funds | Does this answer the question an investor asks? |
+| Social Media and Public Relations | LinkedIn, Instagram, X in B2B; press and crisis communication | How does this look from outside, how is it told? |
 
-## Kurallar
-- Rol sahibinin aracı rolün **yanına** eklenir, yerine geçmez: CFO = bu rol + `founder` cfo modu; CMO = bu rol + marketing, brand, competitors; Pazar Araştırma = bu rol + consumer; Satın Alma = consumer paneli + offer; COO = ops, launch; CSO ve yatırımcı = board ve plan.
-- Rol adları yayımlanmış çerçevelerin özetidir, gerçek kişilerin sözü değildir.
-- Kurul metin üretmez, değerlendirir. Metni işin sahibi yazar, kurul puanlar ve düzeltir; düzeltmeden sonra ikinci tur.
-- Puan (1–10) her rolde ayrı; ortalama değil en düşük puan konuşulur.
+## Rules
+- The role owner's tool is added **beside** the role, it does not replace it: CFO = this role + `founder` cfo mode; CMO = this role + marketing, brand, competitors; Market Research = this role + consumer; Purchasing = consumer panel + offer; COO = ops, launch; CSO and investor = board and plan.
+- Role names are summaries of published frameworks, not the words of real people.
+- The board does not produce text, it evaluates. The owner of the work writes the text, the board scores and corrects; after the correction, a second round.
+- Score (1–10) is separate for each role; not the average but the lowest score is discussed.

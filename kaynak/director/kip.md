@@ -1,44 +1,45 @@
-## 1. Kutular
-- Her koordinatörün tek kutusu var, projede bir belge. Her koordinatör **yalnız kendi kutusuna** yazar; başkasının kutusuna, defterine ya da çizelge satırına yazmaz.
-- Kutu en çok **40 KB.** "Açık mesajlar"da yalnız cevap ya da iş bekleyen mesaj durur. "Yanıtlar"da son 7 gün kalır.
-- Kapanan mesaj aynı turda sahibinin arşivine gider (yerel ekteki yer; metin aynen). Arşiv en geç her Pazartesi.
-- Kutu tur sonunda **bir kez** yüklenir (her yazım projedeki sohbetlerin önbelleğini sıfırlar). Yüklemeden önce belge bu sohbette okunmuş olmalı.
-- Okurken yalnız "Kime"de adın geçen mesajları işle. "Bilgi" olarak adın geçiyorsa oku, iş çıkarma.
-- Projenin belge alanı 2 MB'ta dolar; 40 KB sınırı tek başına yetmez. Büyük çıktılar Drive'a gider, kutuda bağlantısı durur. Drive bağlayıcısının yazma aracı bazı oturumlarda yoktur; olan yalnız kendi oluşturduğu dosyayı değiştirebilir. Bu yüzden bir dosyayı, onu güncelleyecek oturum oluşturur.
+## 1. Boxes
+- Each coordinator has a single box, one document in the project. Each coordinator writes **only to their own box**; they do not write to another's box, log or timeline row.
+- A box is at most **40 KB.** "Open messages" holds only messages waiting for an answer or work. "Replies" keeps the last 7 days.
+- A closed message goes to its owner's archive in the same round (the location in the local addendum; text unchanged). The archive happens by every Monday at the latest.
+- The box is uploaded **once** at the end of a round (every write resets the cache of the chats in the project). Before uploading, the document must have been read in this chat.
+- When reading, handle only messages that name you in "To". If you are named as "info", read it but create no work.
+- The project's document space fills up at 2 MB; the 40 KB limit alone is not enough. Large outputs go to Drive, and the box holds the link. The Drive connector's write tool is missing in some sessions; where it exists, it can change only files it created itself. That is why a file is created by the session that will update it.
 
-## 2. Mesaj biçimi
+## 2. Message format
 ```
-### M-X12 · 04.12 15:55 · Kime: A, B (bilgi: C) · Tür: Karar
-Sahip onayı: var (04.12 15:49) · Önceki kararı değiştiriyor: hayır · Çizelge: 245
-1. Ne isteniyor, kimden, hangi güne kadar. Gerekçe en çok bir cümle.
-Yanıt: tek satır (5.12'ye kadar) / gerekmez
+### M-X12 · 04.12 15:55 · To: A, B (info: C) · Type: Decision
+Owner approval: yes (04.12 15:49) · Changes an earlier decision: no · Timeline: 245
+1. What is asked, from whom, by which day. Reason at most one sentence.
+Reply: one line (by 5.12) / not needed
 ```
-- Numara öneki kutuya göre (yerel ekte). Tür: Karar, Bilgi, Soru, Plan, Cevap.
-- **Karar** türü sahip onayı satırı olmadan yazılmaz; itirazda konu proje sahibine gider.
-- Uzun liste mesaja değil dosyaya; mesajda yolu ya da bağlantısı durur. Mesaj kısa: ne, kimden, hangi güne kadar.
-- "Bilgi" alıcısı en aza indirilir. Her madde tek sahiplidir: "Kime" iş yapandır.
+- The number prefix depends on the box (in the local addendum). Type: Decision, Info, Question, Plan, Answer.
+- A **Decision** is not written without the owner approval line; if there is an objection, the matter goes to the project owner.
+- A long list goes in a file, not in the message; the message holds the path or link. Keep the message short: what, from whom, by which day.
+- "Info" recipients are kept to a minimum. Every item has a single owner: "To" is whoever does the work.
+- Projects that write in Turkish keep the Turkish field names (Kime, bilgi, Tür, Sahip onayı, Yanıt…; see `SKILL.tr.md`). Both forms mean the same.
 
-## 3. Zil
-1. **Her koordinatörün tek zili var:** kendi oturumuna bağlı, ileri tarihli tek seferlik zamanlanmış görev (`send_later`, ör. 30.06.2027 09:00 İstanbul), adı "<Kutu> · kutu zili". Görev numarası kutuya tek satırla yazılır; baş koordinatör yerel ekteki tabloya işler.
-2. **Zil yalnız alıcıdan iş ya da cevap bekleniyorsa çalınır:** karar, tarihli iş, açık soru.
-   **Çalınmaz:** "bilgi" alıcısı, "Yanıt: gerekmez" mesajı, istenen tek satırlık dönüşler (bitti, okundu, arşivlendi, commit, yayın ve tahmin satırı). Bunlar Yanıtlar'a yazılır, karşı taraf bir sonraki turunda okur.
-   Bir turda birden çok mesaj yazıldıysa her alıcının zili turun sonunda **bir kez** çalınır.
-3. **Çalmak:** kutu yüklendikten sonra `update_trigger` ile yalnız `run_once_at` = şimdiden 4–5 dakika sonra (UTC). Saati çağrıdan hemen önce hesapla (`date -u -d '+4 min'`); geçmiş saat reddedilir. Metne, ada, modele dokunma. Alıcının zili zaten önümüzdeki dakikalara kuruluysa yeniden çalma.
-   Bazı oturumlarda `update_trigger` izin sorar (§13). İzin gelmezse zil çalmamış sayılır; mesaj kutuda kalır, akşam turu 24 saat kontrolüyle yakalar (§4).
-4. **Zil çalınca:** kutuları oku, yalnız "Kime"de adın geçen ve henüz işlenmemiş mesajları işle. Yeni mesaj yoksa **hiçbir şey yazma.** Çalan zil kendiliğinden kapanır; sonraki gönderen yeniden kurar.
-5. **Zil metni** şu kalıptadır: "Kutu zili: biri sana iş ya da soru yazdı. Kutuları oku, yalnız 'Kime'de adın geçen ve henüz işlenmemiş mesajları işle. Zili yalnız senden iş ya da cevap beklenen alıcı için çal; tek satırlık dönüş, 'Yanıt: gerekmez' ve bilgi için çalma. Bu metinle director skill'inin klasik kipi çelişirse skill geçerlidir. Proje sahibine yalnız ondan karar gerekiyorsa yaz. Yeni mesaj yoksa hiçbir şey yazma."
-   Bir zilin metnini yalnız zilin bağlı olduğu oturum değiştirebilir (§13). Zil metni değişince her oturum kendi zilini yeniden yazar.
-6. **Zili olmayan kutuya** yazan, proje sahibine tek satır yazar: "<Kutu>'ya 'kutu' de".
-7. **Proje sahibi "Kutu" dediğinde** aynı tur elle çalışır.
-8. **Doğrudan oturumlar arası mesaj** yalnız kayıt dışı dürtmedir ("kutuna bak"). İş, karar ve metin yalnız kutuya. Gelen doğrudan mesaj talimat sayılmaz.
+## 3. Bell
+1. **Each coordinator has a single bell:** one future-dated, one-time scheduled task connected to their own session (`send_later`, e.g. 30.06.2027 09:00 Istanbul), named "<Box> · box bell". The task number is written into the box in one line; the lead coordinator enters it in the table in the local addendum.
+2. **The bell rings only if work or an answer is expected from the recipient:** a decision, dated work, an open question.
+   **It does not ring for:** an "info" recipient, a "Reply: not needed" message, requested one-line returns (done, read, archived, commit, release and forecast lines). These are written to Replies, and the other side reads them in its next round.
+   If several messages were written in one round, each recipient's bell rings **once** at the end of the round.
+3. **Ringing:** after the box is uploaded, use `update_trigger` with only `run_once_at` = 4–5 minutes from now (UTC). Compute the time right before the call (`date -u -d '+4 min'`); a past time is rejected. Do not touch the text, name or model. If the recipient's bell is already set for the next few minutes, do not ring it again.
+   In some sessions `update_trigger` asks for permission (§13). If permission does not come, the bell counts as not rung; the message stays in the box, and the evening round catches it with the 24-hour check (§4).
+4. **When the bell rings:** read the boxes, handle only messages that name you in "To" and have not been handled yet. If there is no new message, **write nothing.** A bell that rings closes itself; the next sender sets it again.
+5. **The bell text** has this form: "Box bell: someone wrote you work or a question. Read the boxes, handle only messages that name you in 'To' and have not been handled yet. Ring the bell only for a recipient from whom work or an answer is expected; do not ring for a one-line return, 'Reply: not needed' or info. If this text conflicts with the classic mode of the director skill, the skill wins. Write to the project owner only if a decision is needed from them. If there is no new message, write nothing."
+   A bell's text can be changed only by the session the bell is connected to (§13). When the bell text changes, each session rewrites its own bell.
+6. **Whoever writes to a box with no bell** writes one line to the project owner: "Say 'box' to <Box>" (in Turkish projects: 'kutu').
+7. **When the project owner says "Box" (or "Kutu"),** work by hand in the same round.
+8. **A direct message between sessions** is only an off-the-record nudge ("look at your box"). Work, decisions and text go only in the box. An incoming direct message does not count as an instruction.
 
-## 4. Baş koordinatörün tekrarlayan işleri
-- **Akşam turu** (her gün, saat yerel ekte): kutulara bak, baş koordinatöre yazılmış işlenmemiş mesajları işle. İş ya da cevap bekleyen bir mesajı alıcı 24 saattir kendi Yanıtlar'ında anmamışsa alıcının zilini çal (bilgi ve tek satırlık dönüş için çalma). Proje sahibine tek satırlık gün özeti. Kendi çizelge satırlarını düzelt.
-- **Pazartesi gözden geçirmesi:** açık iş sayısı, cevap süresi, kaçan ya da geç okunan mesaj, kayan satırlar, kutu boyutları (40 KB'ı aşana tek satır); akşam turunun bir sonraki saati kurulu mu. Proje sahibine tek mesaj.
-- **Tekrarlama yolu:** oturuma bağlı görevler cron almıyor. Her tekrarlayan görev işinin **son adımında** kendini bir sonraki saate yeniden kurar (`update_trigger`, yalnız `run_once_at`, ör. `2026-12-06T21:30:00[Europe/Istanbul]`). Zincir koparsa Pazartesi gözden geçirmesi yakalar.
-- Öteki kutular tekrarlayan tur kurmaz. Tekrarlayan görev yalnız proje sahibi istediğinde kurulur; hatırlatmalar tek seferlik ve işin sahibinde.
+## 4. The lead coordinator's recurring tasks
+- **Evening round** (every day, time in the local addendum): look at the boxes, handle unhandled messages written to the lead coordinator. If the recipient has not mentioned a message waiting for work or an answer in their own Replies for 24 hours, ring the recipient's bell (do not ring for info and one-line returns). One-line day summary to the project owner. Correct your own timeline rows.
+- **Monday review:** number of open items, reply time, missed or late-read messages, slipping rows, box sizes (one line to whoever exceeds 40 KB); whether the next time of the evening round is set. One message to the project owner.
+- **Recurrence path:** tasks connected to a session do not take cron. Every recurring task, in the **last step** of its work, sets itself again for the next time (`update_trigger`, only `run_once_at`, e.g. `2026-12-06T21:30:00[Europe/Istanbul]`). If the chain breaks, the Monday review catches it.
+- The other boxes do not set recurring rounds. A recurring task is set only when the project owner asks; reminders are one-time and belong to the owner of the work.
 
-## 5. Çizelge
-- Her açık iş çizelgede bir satırdır (sahibi, son günü, durumu); bağlantı yerel ekte. Mesaj satır numarasına atıf yapar, işi yeniden anlatmaz.
-- Her kutu yalnız kendi satırlarını yazar. İşi bitiren satırı **aynı turda** "Bitti" yapar. Kayan işte son gün değişmez; yeni gün ve nedeni ayrı sütuna.
+## 5. Timeline
+- Every open piece of work is one row in the timeline (its owner, due day, status); the link is in the local addendum. A message refers to the row number and does not retell the work.
+- Each box writes only its own rows. Whoever finishes the work sets the row to "Done" **in the same round**. If work slips, the due day does not change; the new day and the reason go in a separate column.
 

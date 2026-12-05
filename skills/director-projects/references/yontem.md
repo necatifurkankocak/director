@@ -1,48 +1,48 @@
-# Yöntem: strateji ve pazarlama kitapları
+# Method: strategy and marketing books
 
-Kurul görüşlerinde "kitap ne der" satırının kaynağı. Aşağıdakiler kitapların kendi sözleri değil, araçlarının kısa özetidir; ayrıntı için kitabın kendisine bakılır.
+The source of the "what the book says" line in board opinions. What follows is not the books' own words but a short summary of their tools; for detail, see the book itself.
 
 ## 1. Fred R. David, *Strategic Management: Concepts and Cases*
-**Ana fikir:** strateji üç aşamalı bir süreçtir: oluşturma, uygulama, değerlendirme. Her adımın bir aracı ve bir çıktısı vardır; sezgi araçların yerine değil yanına konur.
+**Main idea:** strategy is a three-stage process: formulation, implementation, evaluation. Each step has a tool and an output; intuition is put beside the tools, not in place of them.
 
-| Aşama | Araç | Ne verir |
+| Stage | Tool | What it gives |
 |---|---|---|
-| Yön | Vizyon ve misyon (misyonun dokuz bileşeni: müşteri, ürün, pazar, teknoloji, büyüme ve kârlılık, felsefe, kendini tanımlama, kamu imajı, çalışanlar) | Kim olduğumuz ve kime ne vaat ettiğimiz |
-| Dış analiz | EFE matrisi (fırsat ve tehditler, ağırlık × puan); Rekabet Profili Matrisi (CPM) | Dış ortama ne kadar iyi cevap verdiğimiz; rakiplere göre yerimiz |
-| İç analiz | IFE matrisi (güçlü ve zayıf yanlar) | İçeride neye dayanıp neyi düzeltmemiz gerektiği |
-| Eşleştirme | SWOT (TOWS), SPACE, BCG, IE, Büyük Strateji matrisi | Aday stratejiler (pazara nüfuz, pazar geliştirme, ürün geliştirme, farklılaşma odaklanması…) |
-| Seçim | QSPM (adayların çekicilik puanı) | Hangi stratejiyle gidileceği |
-| Uygulama | Yıllık hedefler, politikalar, kaynak dağıtımı, örgüt yapısı, pazarlama ve finans kararları | Stratejinin günlük işe dönüşmesi |
-| Değerlendirme | Dengeli puan kartı, ölçüt karşılaştırma, düzeltici eylem | Yolda mıyız, ne değişmeli |
+| Direction | Vision and mission (the nine components of a mission: customer, product, market, technology, growth and profitability, philosophy, self-concept, public image, employees) | Who we are and what we promise to whom |
+| External analysis | EFE matrix (opportunities and threats, weight × rating); Competitive Profile Matrix (CPM) | How well we respond to the external environment; our place against competitors |
+| Internal analysis | IFE matrix (strengths and weaknesses) | What we can rely on inside and what we need to fix |
+| Matching | SWOT (TOWS), SPACE, BCG, IE, Grand Strategy matrix | Candidate strategies (market penetration, market development, product development, differentiation focus…) |
+| Selection | QSPM (attractiveness score of the candidates) | Which strategy to go with |
+| Implementation | Annual objectives, policies, resource allocation, organization structure, marketing and finance decisions | Turning strategy into daily work |
+| Evaluation | Balanced scorecard, benchmarking, corrective action | Are we on track, what should change |
 
-**Pratikte:** matrislerdeki ağırlık ve puanlar varsayımdır; kaynağı yazılır, yeni veri gelince yeniden puanlanır. Erken aşamada sıra çoğunlukla pazara nüfuz → pazar geliştirme → ürün geliştirme olur.
+**In practice:** the weights and ratings in the matrices are assumptions; the source is written down, and they are re-scored when new data comes in. In the early stage the order is usually market penetration → market development → product development.
 
-## 2. Philip Kotler ve Gary Armstrong, *Principles of Marketing*
-**Ana fikir:** pazarlama, müşteri için değer yaratıp karşılığında müşteriden değer (gelir, sadakat) almaktır; satış değil, ilişki kurmaktır.
+## 2. Philip Kotler and Gary Armstrong, *Principles of Marketing*
+**Main idea:** marketing is creating value for the customer and capturing value (revenue, loyalty) from the customer in return; it is building a relationship, not making a sale.
 
-| Adım | Araç | Ne verir |
+| Step | Tool | What it gives |
 |---|---|---|
-| Pazarı anlamak | İhtiyaç, istek, talep; pazarlama araştırması; mikro ve makro çevre | Müşterinin gerçekte neye para verdiği |
-| Segmentasyon | Coğrafi, demografik, davranışsal, B2B'de sektör, ölçek, satın alma biçimi | Pazarın anlamlı parçaları |
-| Hedefleme | Segment çekiciliği ve bize uygunluğu | Kime odaklanacağımız |
-| Konumlandırma | Değer önerisi, farklılaşma, konumlandırma cümlesi | Müşterinin aklında hangi yeri tuttuğumuz |
-| Pazarlama karması | Ürün, fiyat (değere dayalı, maliyete dayalı, rekabete dayalı), dağıtım, tutundurma | Teklifin kendisi |
-| İlişki | Müşteri yaşam boyu değeri, elde tutma, müşteri memnuniyeti | Tek satıştan uzun ilişkiye geçiş |
+| Understanding the market | Needs, wants, demand; marketing research; micro and macro environment | What the customer really pays for |
+| Segmentation | Geographic, demographic, behavioral; in B2B, industry, size, buying method | Meaningful parts of the market |
+| Targeting | Segment attractiveness and fit with us | Whom we focus on |
+| Positioning | Value proposition, differentiation, positioning statement | What place we hold in the customer's mind |
+| Marketing mix | Product, price (value-based, cost-based, competition-based), place, promotion | The offer itself |
+| Relationship | Customer lifetime value, retention, customer satisfaction | Moving from a single sale to a long relationship |
 
-**B2B için:** satın alma merkezi (karar veren, etkileyen, kullanan, satın alan, kapıyı tutan); satın alma durumu (yeni görev, değiştirilmiş yeniden alım, düz yeniden alım; yeni görevde algılanan risk en yüksektir); satın alma süreci (ihtiyacın fark edilmesi → tanım → tedarikçi arama → teklif → seçim → sipariş → performans değerlendirme). Pazarlama iletişimi ve halkla ilişkiler bu adımlara göre dizilir.
+**For B2B:** the buying center (decider, influencer, user, buyer, gatekeeper); the buying situation (new task, modified rebuy, straight rebuy; in a new task perceived risk is highest); the buying process (need recognition → description → supplier search → proposal → selection → order → performance review). Marketing communication and public relations are arranged along these steps.
 
-**Pratikte:** konumlandırma cümlesi satışta uzun, sitede kısa kullanılır; fiyat araştırması (Van Westendorp ve benzeri) gerçek müşteriyle yapılmadıkça varsayımdır.
+**In practice:** the positioning statement is used long in sales and short on the site; price research (Van Westendorp and similar) is an assumption unless it is done with real customers.
 
-## 3. Yol haritası: yeni bir projede sıra
-Her adım bir kurul turu ve bir karar defteri satırıdır.
+## 3. Roadmap: the order in a new project
+Each step is one board round and one decision log row.
 
-1. **Yön:** vizyon, misyon, değerler (David). Kurul: CSO, CMO, müşteri gözü.
-2. **Pazar ve rakip:** dış analiz, EFE ve CPM; `founder` competitors; gerekiyorsa `deep-research`.
-3. **İç durum:** IFE; elimizde ne var, ne eksik.
-4. **Segment ve hedef:** STP (Kotler); B2B'de satın alma merkezi ve satın alma durumu.
-5. **Strateji seçimi:** SWOT/TOWS ve Büyük Strateji ile adaylar, QSPM ile seçim.
-6. **Teklif:** konumlandırma, fiyat (`founder` pricing, offer, consumer paneli), paketler.
-7. **Birim ekonomisi:** `founder` cfo; başa baş, nakit, senaryolar.
-8. **Pazara çıkış:** kanal, iletişim, lansman (`founder` marketing, launch); dışa giden her metin kuruldan, her sayfa jüriden.
-9. **Uygulama:** yıllık hedefler, çizelge, haftalık ölçüm.
-10. **Değerlendirme:** çeyreklik gözden geçirme; matrisler yeni veriyle yeniden puanlanır, strateji gerekirse değişir.
+1. **Direction:** vision, mission, values (David). Board: CSO, CMO, customer's eye.
+2. **Market and competitors:** external analysis, EFE and CPM; `founder` competitors; `deep-research` if needed.
+3. **Internal situation:** IFE; what we have, what is missing.
+4. **Segment and target:** STP (Kotler); in B2B, the buying center and the buying situation.
+5. **Strategy choice:** candidates with SWOT/TOWS and the Grand Strategy matrix, selection with QSPM.
+6. **Offer:** positioning, price (`founder` pricing, offer, consumer panel), packages.
+7. **Unit economics:** `founder` cfo; break-even, cash, scenarios.
+8. **Go-to-market:** channel, communication, launch (`founder` marketing, launch); every text that goes outside passes the board, every page passes the jury.
+9. **Implementation:** annual objectives, timeline, weekly measurement.
+10. **Evaluation:** quarterly review; the matrices are re-scored with new data, and the strategy changes if needed.

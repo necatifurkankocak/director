@@ -1,38 +1,40 @@
-## 14. Yeni projede kurulum
-0. Katalogdaki skill ve araçların kurulu olduğuna bakılır (§11).
-1. Proje sahibi rolleri belirler. Koordinatör yerel eki aşağıdaki şablonla yazar; karar defterini, çizelgeyi ve her rol için `roller/<rol>.md` ile `gunluk/<rol>.md` dosyalarını açar. Proje hafızasına yerel eke işaret eden tek satırı yazar.
-2. Koordinatör akşam turunu ve Pazartesi gözden geçirmesini §4'e göre kurar.
-3. Strateji ve pazarlama işi `references/yontem.md` §3'teki yol haritasıyla başlar.
+## 14. Setup in a new project
+0. Check that the skills and tools in the catalog are installed (§11).
+1. The project owner decides the roles. The coordinator writes the local addendum with the template below; opens the decision log, the timeline, and the `roller/<role>.md` and `gunluk/<role>.md` files for each role. Writes into project memory the single line pointing to the local addendum.
+2. The coordinator sets the evening round and the Monday review according to §4.
+3. Strategy and marketing work starts with the roadmap in `references/yontem.md` §3.
 
-Yerel ek şablonu (`koordinasyon/PROTOKOL.md`):
+Local addendum template (`koordinasyon/PROTOKOL.md`):
 ```
-# <Proje> · koordinasyon yerel eki
-Kurallar: director-projects skill'i (v0.1, deneme). Bu dosya yalnız projeye özel olanları tutar.
-Saat dilimi: <ör. Europe/Istanbul> · Akşam turu: <saat, görev no> · Pazartesi gözden geçirmesi: <saat, görev no>
-Karar defteri: <yol> · Çizelge: <yol> · Roller: | Rol | Dosya | Günlük | Açık thread | · Kalite hedefleri: <site, görsel, sunum>
-Tasarım sistemi: <artifact bağlantısı> · DESIGN.md: <depodaki yolu>
-Tek kaynaklar: | Ne | Nerede | Sahibi |
-Konu sahipleri: <konu → rol>
-Yerel istisnalar: <varsa, tarihiyle>
-```
-
-Rol dosyası şablonu (`roller/<rol>.md`):
-```
-# <Rol>
-Görev: <bu rolün alanı, tek paragraf>
-Sahibi olduğu belgeler: <yol listesi>
-Açık işler: | İş | Son gün | Çizelge satırı |
-Son durum: <tarih-saat · nerede kalındı, sıradaki adım>
-Günlük: gunluk/<rol>.md
-```
-Günlük girdisi (`gunluk/<rol>.md`, en yenisi altta):
-```
-### <tarih-saat> · <adım>
-Yapılan · Test · Kararlar · Park edilen · Sıradaki
+# <Project> · coordination local addendum
+Rules: the director-projects skill (v0.2, experimental). This file holds only what is specific to the project.
+Time zone: <e.g. Europe/Istanbul> · Evening round: <time, task no> · Monday review: <time, task no>
+Decision log: <path> · Timeline: <path> · Roles: | Role | File | Log | Open thread | · Quality targets: <site, visual, presentation>
+Design system: <artifact link> · DESIGN.md: <path in the repo>
+Single sources: | What | Where | Owner |
+Topic owners: <topic → role>
+Local exceptions: <if any, with date>
 ```
 
-## 15. Sürüm ve güncelleme
-- Kural değişikliği bu skill'de yapılır, yerel eklerde değil. Koordinatör sürüm numarasını artırır, aşağıya bir satır ekler ve skill güncellemesini önerir. Proje sahibine tek satır: "director-projects vX.Y: <ne değişti>".
-- Yerel ekteki değişiklik (rol, yol) sürüm saymaz.
-- §6–13 director skill'iyle ortaktır; değişince iki skill'in sürümü birlikte artar.
-- **v0.1 · 05.12.2026 (deneme):** director v3.0'daki yeni Projects kipinden ayrıldı; rol dosyaları ve ayrı rol günlükleri (§1).
+Role file template (`roller/<role>.md`):
+```
+# <Role>
+Task: <this role's field, one paragraph>
+Documents it owns: <list of paths>
+Open items: | Item | Due day | Timeline row |
+Current status: <date-time · where things stand, next step>
+Log: gunluk/<role>.md
+```
+Log entry (`gunluk/<role>.md`, newest at the bottom):
+```
+### <date-time> · <step>
+Done · Tests · Decisions · Parked · Next
+```
+
+## 15. Version and updates
+- A rule change is made in this skill, not in local addenda. The coordinator raises the version number, adds a line below and proposes the skill update. One line to the project owner: "director-projects vX.Y: <what changed>".
+- A change in a local addendum (role, path) does not count as a version.
+- A rule change updates the English and Turkish texts in the same version; if they conflict, the English text wins.
+- §6–13 are shared with the director skill; when they change, the versions of both skills rise together.
+- **v0.2 · 05.12.2026:** rules in English (`SKILL.md`, `references/kurul.md`, `yontem.md`); the Turkish copy is `SKILL.tr.md` and `references/*.tr.md`. From the field: the coordinator sets the thread name, not the thread (§1).
+- **v0.1 · 05.12.2026 (experimental):** split from the new Projects mode in director v3.0; role files and separate role logs (§1).

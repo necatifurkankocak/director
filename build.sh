@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Builds skills/<name>/ from ortak/ (shared rules) and kaynak/<name>/ (skill-specific parts).
+# Builds skills/<name>/ from ortak/ (shared rules) and kaynak/<name>/ (skill-specific parts),
+# in English (*.md) and Turkish (*.tr.md).
 # Edit ortak/ and kaynak/, never skills/. `./build.sh --check` fails if skills/ is out of date.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-build() { # output folder
+build() { # output folder; English is SKILL.md, the Turkish copy is SKILL.tr.md
   for n in director director-projects; do
     mkdir -p "$1/$n/references"
-    cat "kaynak/$n/bas.md" "kaynak/$n/kip.md" ortak/cekirdek.md "kaynak/$n/son.md" > "$1/$n/SKILL.md"
+    for l in "" .tr; do
+      cat "kaynak/$n/bas$l.md" "kaynak/$n/kip$l.md" "ortak/cekirdek$l.md" "kaynak/$n/son$l.md" > "$1/$n/SKILL$l.md"
+    done
     cp ortak/references/*.md "$1/$n/references/"
   done
 }
