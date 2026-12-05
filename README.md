@@ -14,22 +14,27 @@ It grew out of building [RunSite](https://runsite.io), a construction snag-track
 - `references/yontem.md`: short summaries of the strategy and marketing methods the board cites (David, Kotler & Armstrong, B2B buying) and a step-by-step roadmap for a new project.
 
 ## Install · Kurulum
-**Director**
-- Claude Code: `git clone https://github.com/necatifurkankocak/director ~/.claude/skills/director`
-- claude.ai: download the repo as a zip and upload it as a skill in Claude's settings.
+**One command (Claude Code):**
+```bash
+curl -fsSL https://raw.githubusercontent.com/necatifurkankocak/director/main/install.sh | bash
+```
+It copies Director and the skills below into `~/.claude/skills`, each pinned to a known commit, installs the SkillSpector scanner if `pip3` is there, and runs a static scan of every skill it installed (reports in `~/.claude/skills/.director-scans`). Skills you already have are kept; add `--force` to replace them. Read the script before you run it: `install.sh` in this repo.
 
-**Skills and tools it uses** (install these too; scan each with SkillSpector first)
-| Name | Install | License |
+**claude.ai:** download each repo as a zip and upload its skill folders in Claude's settings.
+
+**Tek komut (Claude Code):** yukarıdaki satır. Director'ı ve aşağıdaki skill'leri sabit sürümleriyle kurar, SkillSpector'la tarar; var olan skill'lere dokunmaz.
+
+| Skill | Source | License |
 |---|---|---|
-| awwwards, jury | `npx skills add juliobsz/skills -g` | MIT |
-| founder | `/plugin marketplace add Jakeschincariol/founder-skill` then `/plugin install founder-skill@founder-skill` | MIT |
-| ponytail | `/plugin marketplace add DietrichGebert/ponytail` then `/plugin install ponytail@ponytail` | MIT |
-| Hallmark | `npx skills add nutlope/hallmark -g` | MIT |
-| web-design-guidelines | `npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines` | MIT (rules: vercel-labs/web-interface-guidelines) |
-| SkillSpector | `pip install "git+https://github.com/NVIDIA/skillspector.git"` (pin a commit) | Apache 2.0 |
+| awwwards, jury | github.com/juliobsz/skills | MIT |
+| founder-board, -competitors, -consumer, -pricing, -offer, -cfo, -marketing, -brand, -ops, -launch, -plan | github.com/Jakeschincariol/founder-skill | MIT |
+| ponytail, ponytail-review, ponytail-audit (+ help, debt, gain) | github.com/DietrichGebert/ponytail | MIT |
+| hallmark | github.com/nutlope/hallmark | MIT |
+| web-design-guidelines | github.com/vercel-labs/agent-skills | MIT |
+| skill-inspector + `skillspector` CLI | github.com/NVIDIA/skillspector | Apache 2.0 |
 | deep-research | Built into Claude | — |
 
-Commands are taken from each project's README on 5 Dec 2026; check there for the current ones. This repository contains none of their code.
+This repository contains none of their code; the installer fetches it from each project. ponytail and founder are also available as Claude Code plugins with extra features; see their READMEs.
 
 The skill assumes Claude Projects (box documents) and scheduled tasks (`send_later`, `update_trigger`).
 
